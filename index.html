@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alejo Silva | Web Developer & QA</title>
+    <meta
+      name="description"
+      content="Professional portfolio of Alejo Silva, Web Developer and QA, focused on frontend development, testing, and problem-solving."
+    />
+    <meta property="og:title" content="Alejo Silva | Web Developer & QA" />
+    <meta
+      property="og:description"
+      content="Professional portfolio of Alejo Silva, Web Developer and QA."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#090d18" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <nav class="nav container" aria-label="Main navigation">
+        <a href="#home" class="brand" aria-label="Go to home">
+          <span class="brand-mark">A</span>
+          <span class="brand-name">ALEJO</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu">
+          <a href="#home">Start</a>
+          <a href="#profile">Profile</a>
+          <a href="#projects">Quests</a>
+          <a href="#skills">Skills</a>
+          <a href="#qa">QA Lab</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <a href="#contact" class="button button--small button--ghost">Press Start</a>
+      </nav>
+    </header>
+
+    <main class="game-shell">
+      <section class="zone zone--start" id="home">
+        <div class="zone__sky motion-background" aria-hidden="true"></div>
+        <div class="zone__city motion-world" aria-hidden="true"></div>
+
+        <div class="container hero__layout">
+          <div class="hero__content reveal">
+            <p class="eyebrow">LVL 01</p>
+            <h1>
+              <span class="hero__name">ALEJO</span>
+              <span class="hero__lastname">SILVA</span>
+            </h1>
+            <p class="job-title">WEB DEVELOPER | QA</p>
+            <p class="hero__tagline">I turn ideas into real solutions.</p>
+
+            <div class="hero__actions">
+              <a href="#profile" class="button button--primary">Start Game</a>
+              <a href="#contact" class="button button--secondary">Contact</a>
+            </div>
+
+            <ul class="hero__list" aria-label="Featured strengths">
+              <li>Build</li>
+              <li>Test</li>
+              <li>Learn</li>
+              <li>Iterate</li>
+            </ul>
+
+            <div class="scroll-cue" aria-label="Scroll indicator">
+              <span>Scroll to continue</span>
+              <span class="scroll-cue__line"></span>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal">
+            <div class="hero__avatar-wrap parallax motion-avatar" data-speed="0.18">
+              <div class="avatar-frame"></div>
+              <img src="alejo-rpg-avatar.png" alt="Alejo Silva main character" class="avatar" />
+            </div>
+
+            <aside class="hud-panel hud-panel--right motion-hud" aria-label="Character status">
+              <div class="hud-panel__header">Good code</div>
+              <ul>
+                <li>Better opportunities</li>
+                <li>Ideas</li>
+                <li>Code</li>
+                <li>Testing</li>
+                <li>Results</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--profile" id="profile">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">/</span>
+            <h2>Player Profile</h2>
+          </div>
+
+          <div class="profile__grid">
+            <div class="panel panel--story reveal">
+              <p class="panel__eyebrow">Character dossier</p>
+              <h3>ALEJO SILVA</h3>
+              <p>
+                I am Alejo Silva, a Web Developer and QA professional with experience in frontend
+                technologies, attention to detail, and problem-solving. I enjoy turning ideas into
+                useful, well-structured, and tested solutions.
+              </p>
+              <p>
+                My profile combines web development, testing, continuous learning, and the ability
+                to work with real teams and processes.
+              </p>
+
+              <div class="attribute-row" aria-label="Core attributes">
+                <span class="attribute">Logic</span>
+                <span class="attribute">Problem-solving</span>
+                <span class="attribute">Attention to detail</span>
+                <span class="attribute">Teamwork</span>
+                <span class="attribute">Learning</span>
+                <span class="attribute">Quality</span>
+              </div>
+            </div>
+
+            <div class="panel panel--character reveal" aria-label="Character profile">
+              <div class="character-card">
+                <div class="character-card__heading">
+                  <span>PLAYER 01</span>
+                  <span class="status-pill">Available</span>
+                </div>
+
+                <div class="character-card__body">
+                  <img src="alejo-rpg-avatar.png" alt="Alejo Silva as an RPG avatar" />
+                  <div class="character-card__meta">
+                    <h4>Alejo Silva</h4>
+                    <p>Web Developer | QA</p>
+                    <span class="mini-chip">Argentina</span>
+                  </div>
+                </div>
+
+                <div class="character-card__stats" aria-label="Character status">
+                  <div><span>Class</span><strong>Web Developer</strong></div>
+                  <div><span>Role</span><strong>QA</strong></div>
+                  <div><span>Focus</span><strong>Frontend</strong></div>
+                  <div><span>Status</span><strong>Available</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--quests" id="projects">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">/</span>
+            <h2>Quest Board</h2>
+          </div>
+
+          <div class="quest-bar reveal">
+            <span class="chip chip--active">Quest completed</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Frontend</span>
+            <span class="chip">Real projects</span>
+          </div>
+
+          <div class="quests__grid">
+            <article class="quest-card reveal motion-card" data-depth="0.9">
+              <div class="quest-card__media quest-card__media--landing-gym">
+                <span class="quest-tag">LIVE</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>landing-gimnasio</h3>
+                  <span class="rarity">Landing page</span>
+                </div>
+                <p>
+                  Professional gym landing page built with HTML, CSS, and JavaScript. The repository
+                  presents an institutional website focused on visual presentation and service
+                  communication.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest available</span>
+                  <div class="quest-actions">
+                    <a href="https://landing-gimnasio-theta.vercel.app" target="_blank" rel="noreferrer" class="button button--primary button--small">VIEW PROJECT</a>
+                    <a href="https://github.com/alefofsilva/landing-gimnasio" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quest-card reveal motion-card" data-depth="1.1">
+              <div class="quest-card__media quest-card__media--todo">
+                <span class="quest-tag">APP</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>todo-list-app</h3>
+                  <span class="rarity">To-do List</span>
+                </div>
+                <p>
+                  Simple to-do list application built with HTML, CSS, and JavaScript. The project
+                  demonstrates interface handling, state logic, and a basic frontend user experience.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest completed</span>
+                  <div class="quest-actions">
+                    <a href="https://github.com/alefofsilva/todo-list-app" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quest-card reveal motion-card" data-depth="1.2">
+              <div class="quest-card__media quest-card__media--acumat">
+                <span class="quest-tag">SITE</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>acumat-2.0</h3>
+                  <span class="rarity">Business site</span>
+                </div>
+                <p>
+                  Website for ACUMAT - Maquinaria para Panaderías. The repository structure includes
+                  multiple static pages focused on commercial presentation, products, and contact.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest completed</span>
+                  <div class="quest-actions">
+                    <a href="https://github.com/alefofsilva/acumat-2.0" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quest-card reveal motion-card" data-depth="0.8">
+              <div class="quest-card__media quest-card__media--spiderman">
+                <span class="quest-tag">CSS</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>spiderman-css-animation</h3>
+                  <span class="rarity">Animation</span>
+                </div>
+                <p>
+                  Animation project with HTML, CSS, and JavaScript inspired by Spider-Man's visual
+                  style, with multimedia assets and a frontend motion design focus.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest completed</span>
+                  <div class="quest-actions">
+                    <a href="https://github.com/alefofsilva/spiderman-css-animation" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quest-card reveal motion-card" data-depth="1.0">
+              <div class="quest-card__media quest-card__media--vip">
+                <span class="quest-tag">INVITATION</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>invitacion-vip-25</h3>
+                  <span class="rarity">Event invite</span>
+                </div>
+                <p>
+                  Invitation landing page for a special event with an HTML/CSS structure. The
+                  repository shows a design-oriented implementation for a focused, themed visual
+                  experience.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest completed</span>
+                  <div class="quest-actions">
+                    <a href="https://github.com/alefofsilva/invitacion-vip-25" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quest-card reveal motion-card" data-depth="1.1">
+              <div class="quest-card__media quest-card__media--hotel">
+                <span class="quest-tag">HOTEL</span>
+              </div>
+              <div class="quest-card__body">
+                <div class="quest-card__meta">
+                  <h3>hotel-landing-page</h3>
+                  <span class="rarity">Hospitality</span>
+                </div>
+                <p>
+                  Hotel landing page with an HTML, CSS, and JavaScript structure. The project shows
+                  a promotional page and basic navigation focused on presenting the establishment's
+                  services.
+                </p>
+                <ul class="tech-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="quest-card__footer">
+                  <span class="status status--live">Quest completed</span>
+                  <div class="quest-actions">
+                    <a href="https://github.com/alefofsilva/hotel-landing-page" target="_blank" rel="noreferrer" class="button button--secondary button--small">VIEW CODE</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--skills" id="skills">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">✦</span>
+            <h2>Skill Tree</h2>
+          </div>
+
+          <div class="skill-tree reveal">
+            <div class="skill-branch">
+              <h3>Frontend</h3>
+              <div class="nodes">
+                <span class="node node--primary">HTML5</span>
+                <span class="node node--primary">CSS3</span>
+                <span class="node node--primary">JavaScript</span>
+                <span class="node node--primary">AJAX</span>
+              </div>
+            </div>
+
+            <div class="skill-branch">
+              <h3>Backend</h3>
+              <div class="nodes">
+                <span class="node node--secondary">PHP</span>
+                <span class="node node--secondary">MySQL</span>
+                <span class="node node--secondary">Basic SQL</span>
+              </div>
+            </div>
+
+            <div class="skill-branch">
+              <h3>Tools</h3>
+              <div class="nodes">
+                <span class="node node--tertiary">Git</span>
+                <span class="node node--tertiary">GitHub</span>
+                <span class="node node--tertiary">Jira</span>
+                <span class="node node--tertiary">Chrome DevTools</span>
+                <span class="node node--tertiary">Postman</span>
+              </div>
+            </div>
+
+            <div class="skill-branch">
+              <h3>QA</h3>
+              <div class="nodes">
+                <span class="node node--quaternary">Selenium</span>
+                <span class="node node--quaternary">Cypress</span>
+                <span class="node node--quaternary">Manual Testing</span>
+                <span class="node node--quaternary">Bug Reports</span>
+                <span class="node node--quaternary">Functional testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--qa" id="qa">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">/</span>
+            <h2>QA Lab</h2>
+          </div>
+
+          <div class="qa__grid">
+            <div class="qa-panel reveal">
+              <div class="qa-panel__header">
+                <span>TEST CASES</span>
+                <span class="signal signal--pass">PASS</span>
+              </div>
+              <ul>
+                <li>Test Cases</li>
+                <li>Bug Reports</li>
+                <li>Functional Testing</li>
+                <li>Exploratory Testing</li>
+                <li>API Testing</li>
+              </ul>
+            </div>
+
+            <div class="qa-panel qa-panel--feature reveal">
+              <div class="qa-panel__header">
+                <span>TOOLCHAIN</span>
+                <span class="signal signal--active">ONLINE</span>
+              </div>
+              <ul>
+                <li>Selenium</li>
+                <li>Cypress</li>
+                <li>Chrome DevTools</li>
+                <li>Postman</li>
+                <li>Jira</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="terminal reveal" aria-label="QA laboratory">
+            <div class="terminal__header">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <pre>function validateRelease() {
+  const checks = ['Test Cases', 'Bug Reports', 'Functional Testing'];
+  return checks.every(item =&gt; item !== undefined);
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--experience" id="experience">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">/</span>
+            <h2>Progression Path</h2>
+          </div>
+
+          <div class="progression reveal">
+            <article class="progression-item">
+              <div class="progression-item__marker"></div>
+              <div class="progression-item__content">
+                <span class="timeline-label">2024</span>
+                <h3>VERISURE ALARMAS</h3>
+                <p>Experience in operations, customer service, and service processes.</p>
+              </div>
+            </article>
+
+            <article class="progression-item">
+              <div class="progression-item__marker"></div>
+              <div class="progression-item__content">
+                <span class="timeline-label">2023</span>
+                <h3>GRUPO PETERSEN – CFETech</h3>
+                <p>Management, support, and operational processes.</p>
+              </div>
+            </article>
+
+            <article class="progression-item">
+              <div class="progression-item__marker"></div>
+              <div class="progression-item__content">
+                <span class="timeline-label">2022</span>
+                <h3>FISERV – ATENTO</h3>
+                <p>Operational support, customer service, and teamwork.</p>
+              </div>
+            </article>
+
+            <article class="progression-item">
+              <div class="progression-item__marker"></div>
+              <div class="progression-item__content">
+                <span class="timeline-label">2021</span>
+                <h3>PRISMA – MERA SOLUTIONS</h3>
+                <p>Administration, process control, and operational management.</p>
+              </div>
+            </article>
+
+            <article class="progression-item">
+              <div class="progression-item__marker"></div>
+              <div class="progression-item__content">
+                <span class="timeline-label">2020</span>
+                <h3>ALCANZO</h3>
+                <p>Customer service, operational support, and a results-oriented approach.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--certificates" id="education">
+        <div class="container zone__content">
+          <div class="section-heading reveal">
+            <span class="section-icon">/</span>
+            <h2>Achievement Unlocked</h2>
+          </div>
+
+          <div class="certificates__grid">
+            <article class="certificate-card reveal">
+              <p class="certificate-card__label">Web Development</p>
+              <img src="Titulo desarrolo web.jpg" alt="Web Development certificate" />
+            </article>
+
+            <article class="certificate-card reveal">
+              <p class="certificate-card__label">QA Test</p>
+              <img src="QA Test certificado.jpg" alt="QA Test certificate" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone zone--contact" id="contact">
+        <div class="container contact__grid">
+          <div class="contact__copy reveal">
+            <p class="eyebrow">FINAL QUEST</p>
+            <h2>Start a conversation</h2>
+            <p>
+              I am open to opportunities that combine web development, quality, and continuous
+              improvement. If you have a project, a question, or a role that matches this profile,
+              get in touch.
+            </p>
+            <div class="contact__meta">
+              <span>GitHub</span>
+              <span>LinkedIn</span>
+              <span>Available</span>
+              <a class="contact-whatsapp" href="https://wa.me/5491168282358?text=Hi%20Alejo%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20get%20in%20touch." target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+            <div class="contact-details" aria-label="Contact details">
+              <a href="mailto:alejo.silva@gmail.com">
+                <span>EMAIL</span>
+                alejo.silva@gmail.com
+              </a>
+              <a href="tel:+5491168282358">
+                <span>PHONE</span>
+                +54 9 11 6828-2358
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@email.com" />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or question..."></textarea>
+            </div>
+
+            <button type="submit" class="button button--primary">Send message</button>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__content">
+        <p>Alejo Silva / Web Developer / QA</p>
+        <p>Portfolio in progress</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

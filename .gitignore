@@ -1,0 +1,12 @@
+.venv/
+.venv-1/
+.qodo/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
+Cv_AlejoSilva.pdf
+cv_extract.py
+mi-foto.jpg
