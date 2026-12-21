@@ -45,11 +45,38 @@ $('#cv').href='AlejoSilvaCv_'+tr('ES','EN')+'.pdf'
 document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=tr(el.dataset.es,el.dataset.en)})
 $('.grid').innerHTML=projects.map(([key,name,...t],j)=>`<article><button><span class="art ${key}">${j===3?match():'<img alt="" src="'+key+'.webp">'}<b>${j<2?tr('▶ Ver demo','▶ Watch demo'):j===3?tr('Explorar ficha ↗','Explore match ↗'):tr('Ver caso ↗','View case ↗')}</b></span><h3>${name}</h3><small class="${j===3?'pause':''}">0${j+1} / ${t[en]}</small></button></article>`).join('')
 document.querySelectorAll('article button').forEach((btn,j)=>btn.onclick=()=>openProject(j))
-$('.archive').innerHTML=archive.map(([repo,word,theme,...labels],j)=>`<a href="https://github.com/alefofsilva/${repo}" target="_blank" rel="noopener"><span class="art ${theme}"><strong>${word}</strong><b>GitHub ↗</b></span><h3>${labels[en]}</h3><small>${String(j+5).padStart(2,'0')} / ${labels[2+en]}</small></a>`).join('')
+$('.grid').insertAdjacentHTML('beforeend','<div class="archive"></div>');$('.archive').innerHTML=archive.map(([repo,word,theme,...labels],j)=>`<a href="https://github.com/alefofsilva/${repo}" target="_blank" rel="noopener"><span class="art ${theme}"><strong>${word}</strong><b>GitHub ↗</b></span><h3>${labels[en]}</h3><small>${String(j+5).padStart(2,'0')} / ${labels[2+en]}</small></a>`).join('')
 }
 $('dialog button').onclick=()=>modal.close()
 modal.onclose=()=>$('.inside').replaceChildren()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 try{en=Number(localStorage.getItem('portfolio.lang')==='en')}catch{}
-document.querySelectorAll('.langs button').forEach((btn,i)=>btn.onclick=()=>{en=i;render();try{localStorage.setItem('portfolio.lang',document.documentElement.lang)}catch{}})
+document.querySelectorAll('.langs button').forEach((btn,i)=>btn.onclick=()=>{en=i;render();typing();try{localStorage.setItem('portfolio.lang',document.documentElement.lang)}catch{}})
 render()
+let timer
+function typing(){
+ clearTimeout(timer)
+ const words=[tr('Desarrollador web','Web developer'),tr('Diseñador web','Web designer'),'QA Tester']
+ let i=0,n=words[0].length,erase=true
+ const step=()=>{
+  const word=words[i]
+  $('#role').textContent=word.slice(0,n)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  let delay=erase?48:95
+  if(n===word.length){erase=true;delay=2550}
+  if(!n){erase=false;i=(i+1)%words.length;delay=200}
+  n+=erase?-1:1
+  timer=setTimeout(step,delay)
+ }
+ step()
+}
+typing()
+const links=[...document.querySelectorAll('nav a')]
+function highlight(){
+ const sections=links.map(a=>document.querySelector(a.hash))
+ let current=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.42).pop()||sections[0]
+ links.forEach(a=>{a.classList.toggle('active',a.hash==='#'+current.id);if(a.classList.contains('active'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}))
+document.querySelectorAll('#about>*,#work h2,.services article').forEach(el=>observer.observe(el))
