@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), modal=$('dialog')
 const projects=[
 ['doom','Nexora / Doom','Web cinematográfica','Cinematic website','Diseñé una experiencia móvil que cuenta la historia de un personaje a través de su máscara. La navegación por capítulos permite pasar del retrato al entorno y explorar la armadura.','I designed a mobile experience that tells a character’s story through his mask. Chapter navigation takes visitors from the portrait to the setting and the armor.'],
 ['rack','Nexora / El perchero','Moda interactiva','Interactive fashion','¿Cómo mostrar ambos lados de una prenda sin abrir otra página? En esta tienda conceptual las prendas giran al pasar el cursor. Al elegir una, se desliza al centro para verla de frente y de espalda.','How can shoppers see both sides of an item without leaving the page? In this concept store, clothes rotate on hover. A selected item slides to the center for front and back views.'],
-['pay','Electro SCR','Gestión comercial · En desarrollo','Retail management · In development','El cliente elige cómo financiar cada producto y prepara un pedido por WhatsApp. En el panel, el revendedor registra anticipos y consulta el saldo pendiente. La captura muestra datos de prueba.','Customers choose a payment plan for each product and prepare an order for WhatsApp. The reseller dashboard tracks deposits and outstanding balances. The screenshot uses test data.'],
+['pay','Electro SCR','Gestión comercial · En desarrollo','Retail management · In development','El cliente elige cómo financiar cada producto y prepara un pedido por WhatsApp. En el panel, el revendedor registra anticipos y consulta el saldo pendiente. El video recorre el catálogo y las opciones de pago.','Customers choose a payment plan for each product and prepare an order for WhatsApp. The reseller dashboard tracks deposits and outstanding balances. The video shows the catalog and payment options.'],
 ['ball','De Primera','Fútbol argentino · Proyecto personal','Argentine football · Personal project','Reuní resultados, formaciones y resúmenes en una ficha por partido. La interfaz en React consulta datos en vivo y distingue entre una estadística en cero y un dato que todavía no llegó.','I brought scores, lineups and highlights together on a single match page. The React interface polls live data and distinguishes a zero value from a statistic that has yet to arrive.']]
 let en=0
 const archive=[
@@ -14,28 +14,42 @@ const archive=[
 ['hotel-landing-page','Hotel','hotel','Hotel','Hotel','Landing page','Landing page']]
 projects[3]=['ball','De Primera','Proyecto personal · En desarrollo · En pausa','Personal project · Development on hold','Estoy desarrollando una web de fútbol argentino en React. La ficha reúne resultados, formaciones y estadísticas de cada partido. Pausé el desarrollo por ahora. Podés explorar esta recreación con datos de ejemplo.','I’m building a React site for Argentine football. Each match page brings together scores, lineups and stats. Development is currently on hold. Explore this interactive mockup with sample data.']
 const tr=(a,b)=>en?b:a
-function metric(label,a,b,unit=''){
- return `<div class="split"><span>${a}${unit}</span><span>${label}</span><span>${b}${unit}</span></div><div class="meter" style="--v:${100*a/(a+b)}%"></div>`
+const extras=[
+ ['PowerFit','PowerFit','Una landing para conocer los servicios del gimnasio y consultar por WhatsApp.','A gym landing page with training options and a direct WhatsApp link.'],
+ ['Lista de tareas','Task list','Agregá tareas, marcalas como hechas y volvé a abrir la página. La lista se guarda en el navegador.','Add tasks, mark them as done and come back later. The list is stored in your browser.'],
+ ['Acumat 2.0','Acumat 2.0','Catálogo de maquinaria para panaderías. Permite comparar equipos y armar un carrito.','A bakery equipment catalog with product listings and a shopping cart.'],
+ ['Spider-Man','Spider-Man','Una animación en CSS que combina pixel art y movimiento.','A CSS animation combining pixel art and motion.'],
+ ['Invitación VIP','VIP invitation','Pase digital de cumpleaños con los datos del evento y confirmación por WhatsApp.','A digital birthday pass with event details and an RSVP via WhatsApp.'],
+ ['Hotel Aura','Hotel Aura','Una visita al hotel a través de sus suites, experiencias y galería de fotos.','A tour of the hotel through its suites, experiences and photo gallery.']
+]
+const pages='https://alefofsilva.github.io/'
+function items(){
+ return [...projects,...archive.map(([repo,,key,,,es,eng],i)=>[key,extras[i][en],es,eng,...extras[i].slice(2)])]
 }
-function match(full=false){
-return `<div class="match"><div class="top">DE PRIMERA <em>${tr('EJEMPLO','SAMPLE')} · FT</em></div><div class="score"><span><i></i>River</span><strong>2 – 1</strong><span><i></i>Racing</span></div>${full?`<div class="tabs"><button aria-pressed="true">${tr('Estadísticas','Stats')}</button><button aria-pressed="false">${tr('Formación','Lineup')}</button></div><output aria-live="polite"></output>`:metric(tr('Posesión','Possession'),56,44,'%')}</div>`
-}
-function formation(){
-return '<div class="split">River · 4-3-3</div><div class="field">'+[[1],[4,2,6,3],[8,5,10],[7,9,11]].map(col=>'<span>'+col.map(n=>'<i>'+n+'</i>').join('')+'</span>').join('')+'</div>'
+function linkTo(j){
+ const url=[pages+'nexora-doom-scroll/','perchero.html','https://electroscr.com.ar/','partido.html?'+tr('es','en'),'https://landing-gimnasio-theta.vercel.app/'][j]||pages+archive[j-4][0]+'/'
+ const label=j===3?tr('Explorar ficha de ejemplo','Explore sample match'):j===1?tr('Abrir demo del perchero','Open rack demo'):tr('Visitar proyecto','Visit project')
+ return `<a class="visit" target="_blank" rel="noopener noreferrer" href="${url}">${label} ↗</a>`
 }
 function openProject(j){
-const [key,name,...t]=projects[j]
-const media=j<2?`<video controls playsinline muted autoplay poster="${key}.webp" src="${key}.mp4"></video>`:j===2?'<img src="pay.webp" alt="Electro SCR">':match(true)
-$('.inside').innerHTML=media+`<div><small class="${j===3?'pause':''}">${t[en]}</small><h3 id="title">${name}</h3><p>${t[2+en]}</p></div>`
-if(j===3){
- const tabs=document.querySelectorAll('.tabs button')
- const show=i=>{
- tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
- $('output').innerHTML=i?formation():metric(tr('Posesión','Possession'),56,44,'%')+metric(tr('Remates','Shots'),14,9)+metric(tr('Al arco','On target'),6,4)
- }
- tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+ const [key,name,...t]=items()[j]
+ const demo=[3,4,5,6,8,9].includes(j)
+ const note=demo?tr('Vista ilustrativa creada a partir de la interfaz.','Illustrative preview based on the interface.'):j===1?tr('El enlace abre la versión inicial del perchero.','The link opens the first version of the rack.'):''
+ modal.classList.toggle('wide',![0,1,7,8].includes(j))
+ $('.inside').innerHTML=`<div class="player"><video controls muted autoplay playsinline poster="${key}.webp" src="${key}.mp4" aria-label="${name}"></video>${linkTo(j)}</div><div class="description"><small class="${j===3?'pause':''}">${t[en]}</small><h3 id="title">${name}</h3><p>${t[2+en]}</p><p class="note">${note}</p>${j>=4?'<a class="repo" href="https://github.com/alefofsilva/'+archive[j-4][0]+'" target="_blank" rel="noopener">GitHub ↗</a>':''}</div>`
+ modal.showModal();modal.scrollTop=0
 }
-modal.showModal();modal.scrollTop=0
+function theme(){
+ const dark=document.documentElement.classList.contains('dark')
+ const b=$('.theme')
+ b.innerHTML=dark?'☀ <span>'+tr('Claro','Light')+'</span>':'☾ <span>'+tr('Oscuro','Dark')+'</span>'
+ b.title=dark?tr('Cambiar a tema claro','Switch to light mode'):tr('Cambiar a tema oscuro','Switch to dark mode')
+ b.setAttribute('aria-label',b.title)
+}
+$('.theme').onclick=()=>{
+ const dark=document.documentElement.classList.toggle('dark')
+ try{localStorage.setItem('portfolio.theme',dark?'dark':'light')}catch{}
+ theme()
 }
 function render(){
 document.documentElement.lang=tr('es','en')
@@ -43,9 +57,9 @@ document.title=tr('Alejo Silva — Diseño web y QA','Alejo Silva — Web design
 document.querySelectorAll('.langs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===en))
 $('#cv').href='AlejoSilvaCv_'+tr('ES','EN')+'.pdf'
 document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=tr(el.dataset.es,el.dataset.en)})
-$('.grid').innerHTML=projects.map(([key,name,...t],j)=>`<article><button><span class="art ${key}">${j===3?match():'<img alt="" src="'+key+'.webp">'}<b>${j<2?tr('▶ Ver demo','▶ Watch demo'):j===3?tr('Explorar ficha ↗','Explore match ↗'):tr('Ver caso ↗','View case ↗')}</b></span><h3>${name}</h3><small class="${j===3?'pause':''}">0${j+1} / ${t[en]}</small></button></article>`).join('')
-document.querySelectorAll('article button').forEach((btn,j)=>btn.onclick=()=>openProject(j))
-$('.grid').insertAdjacentHTML('beforeend','<div class="archive"></div>');$('.archive').innerHTML=archive.map(([repo,word,theme,...labels],j)=>`<a href="https://github.com/alefofsilva/${repo}" target="_blank" rel="noopener"><span class="art ${theme}"><strong>${word}</strong><b>GitHub ↗</b></span><h3>${labels[en]}</h3><small>${String(j+5).padStart(2,'0')} / ${labels[2+en]}</small></a>`).join('')
+theme()
+$('.grid').innerHTML=items().map(([key,name,...t],j)=>`<article><button><span class="art ${key}"><img loading="lazy" alt="" src="${key}.webp"><b>▶ ${tr('Ver video','Watch video')}</b></span><h3>${name}</h3><small class="${j===3?'pause':''}">${String(j+1).padStart(2,'0')} / ${t[en]}</small></button>${linkTo(j)}</article>`).join('')
+document.querySelectorAll('.grid button').forEach((btn,j)=>btn.onclick=()=>openProject(j))
 }
 $('dialog button').onclick=()=>modal.close()
 modal.onclose=()=>$('.inside').replaceChildren()

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De Primera · Demo</title><style>.art.ball{font:inherit;letter-spacing:normal}.ball:after,.ball:before{display:none}.match{width:92%;max-width:460px;color:white;background:#091f19;border:1px solid #ffffff40;border-radius:16px;padding:20px;text-align:center;box-shadow:0 18px 34px #0004}.match .top{color:#bffa7c;font:bold italic 19px Arial;letter-spacing:-1px;display:flex;justify-content:space-between;align-items:center}.match em{font:12px monospace;color:#d2e3d8}.score{display:flex;align-items:center;justify-content:space-evenly;font-size:15px;margin:22px 0;gap:10px}.score strong{font-size:34px;white-space:nowrap}.score i{display:block;margin:0 auto 7px;width:31px;height:35px;background:linear-gradient(135deg,white 38%,#dd2642 39% 61%,white 62%);clip-path:polygon(0 0,100% 0,95% 70%,50% 100%,5% 70%)}.score span:last-child i{background:repeating-linear-gradient(90deg,#7acaff 0 7px,white 7px 14px)}.split{display:flex;justify-content:space-between;font-size:14px;margin-top:15px}.meter{margin-top:7px;height:6px;border-radius:8px;background:linear-gradient(90deg,#bffa7c var(--v),#437564 var(--v))}.ball .match{width:74%;transform:translateY(-6%)}.match .tabs{display:flex;gap:16px;border-bottom:1px solid #537064}.tabs button{float:none;font:15px Arial;padding:10px 0;color:#bdd2cd}.tabs [aria-pressed=true]{color:#bffa7c;border-bottom:2px solid}.inside .match{flex:0 0 48%;width:100%;margin:12px auto}.match output{display:block;min-height:135px}.inside>div:last-child{min-width:0}.pause{color:#ffcd88;line-height:1.6}.inside h3{margin-top:8px}.field{background:linear-gradient(90deg,transparent 49.7%,#ffffff33 50%,transparent 50.3%),#134a38;border:1px solid #ffffff44;margin-top:10px;display:flex;justify-content:space-around;padding:5px}.field span{display:grid;align-content:space-evenly;gap:6px}.field i{background:#f3fcff;border-radius:50%;height:19px;width:19px;font:12px/19px Arial;color:#10231c}
+
+
+*{box-sizing:border-box}body{background:#10372d;color:white;min-height:100vh;display:grid;place-content:center;margin:0;font:16px Arial}main{width:min(94vw,460px);margin:auto}.match{width:100%}button{background:none;color:white;border:0;cursor:pointer}a{color:#bffa7c}p{text-align:center;margin:16px auto;line-height:1.5}.score strong{font-size:28px}</style><body><p id="status">Proyecto personal en pausa · Datos de ejemplo</p><main></main><p><a href="./#work">← Portfolio</a></p><script>const $=s=>document.querySelector(s),en=location.search.includes("en");if(en){document.documentElement.lang="en";$("#status").textContent="Personal project on hold · Sample data"}const tr=(a,b)=>en?b:a
+function metric(label,a,b,unit=''){
+ return `<div class="split"><span>${a}${unit}</span><span>${label}</span><span>${b}${unit}</span></div><div class="meter" style="--v:${100*a/(a+b)}%"></div>`
+}
+function match(full=false){
+return `<div class="match"><div class="top">DE PRIMERA <em>${tr('EJEMPLO','SAMPLE')} · FT</em></div><div class="score"><span><i></i>River</span><strong>2 – 1</strong><span><i></i>Racing</span></div>${full?`<div class="tabs"><button aria-pressed="true">${tr('Estadísticas','Stats')}</button><button aria-pressed="false">${tr('Formación','Lineup')}</button></div><output aria-live="polite"></output>`:metric(tr('Posesión','Possession'),56,44,'%')}</div>`
+}
+function formation(){
+return '<div class="split">River · 4-3-3</div><div class="field">'+[[1],[4,2,6,3],[8,5,10],[7,9,11]].map(col=>'<span>'+col.map(n=>'<i>'+n+'</i>').join('')+'</span>').join('')+'</div>'
+}
+
+document.querySelector('main').innerHTML=match(true)
+ const tabs=document.querySelectorAll('.tabs button')
+ const show=i=>{
+ tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ $('output').innerHTML=i?formation():metric(tr('Posesión','Possession'),56,44,'%')+metric(tr('Remates','Shots'),14,9)+metric(tr('Al arco','On target'),6,4)
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script>
